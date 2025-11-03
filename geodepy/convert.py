@@ -397,7 +397,7 @@ def dd2dms_v(dd):
 def dms2dd_v(dms):
     degmin, seconds = divmod(abs(dms) * 1000, 10)
     degrees, minutes = divmod(degmin, 100)
-    dd = degrees + (minutes / 60) + (seconds / 360)
+    dd = (seconds / 360) + (minutes / 60) + degrees
     dd[dms <= 0] = -dd[dms <= 0]
     return dd
 
