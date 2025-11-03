@@ -312,11 +312,17 @@ def sex2dec(lon, lat):
             coord = coord[1:]
         else:
             flag = 1
-        deg, min, sec = coord.split()
-        dec_coord = int(deg) + float(min) / 60 + float(sec) / 3600
-        dec_coord = float('{:.6f}'.format(dec_coord))
-        dec_coord *= flag  # deal with negatives
-
+    
+        deg, min_val, sec = coord.split()
+        deg = int(deg)
+        min_val = int(min_val)
+        sec = float(sec)
+    
+        dec_coord = deg + (min_val / 60) + (sec / 3600)
+    
+        if flag == -1:
+            dec_coord = -dec_coord
+    
         return dec_coord
 
 # Convert the coordinates
