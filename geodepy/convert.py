@@ -159,12 +159,6 @@ class DDMAngle(object):
         except TypeError:
             raise TypeError('Multiply only defined between DMSAngle Object and Int or Float')
 
-    def __truediv__(self, other):
-        try:
-            return dec2ddm(self.dec() / other)
-        except TypeError:
-            raise TypeError('Division only defined between DMSAngle Object and Int or Float')
-
     def __abs__(self):
         return DDMAngle(self.degree, self.minute)
 
@@ -192,10 +186,6 @@ class DDMAngle(object):
     def hp(self):
         minute_int, second = divmod(self.minute, 1)
         return self.sign * (self.degree + (minute_int / 100) + (second * 0.006))
-
-    def dms(self):
-        minute_int, second = divmod(self.minute, 1)
-        return self.sign * DMSAngle(self.degree, minute_int, second * 60)
 
 
 def dec2dms(dec):
