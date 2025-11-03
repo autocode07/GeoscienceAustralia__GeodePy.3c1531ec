@@ -63,12 +63,6 @@ class DMSAngle(object):
     def __rsub__(self, other):
         return dec2dms(other.dec() - self.dec())
 
-    def __mul__(self, other):
-        try:
-            return dec2dms(self.dec() * other)
-        except TypeError:
-            raise TypeError('Multiply only defined between DMSAngle Object and Int or Float')
-
     def __rmul__(self, other):
         try:
             return dec2dms(other * self.dec())
