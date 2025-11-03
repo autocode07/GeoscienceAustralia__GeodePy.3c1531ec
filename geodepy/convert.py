@@ -362,28 +362,14 @@ def hp2sex(lon, lat):
     Longitudes go from -180 to 180
     Latitudes go from -90 to 90
     """
-    def fmt_sex(coord):
-        """Function to piece together a coordinate in HP notation
-        """
-        coord = str(coord)
-        if coord[:1] == '-':
-            flag = -1
-            coord = coord[1:]
-        else:
-            flag = 1
-        deg, min, sec = coord.split()
-        sec = sec.replace('.', '')
-        hp_coord = '{}.{:02d}{:04d}'.format(deg, int(min), int(sec))
-        if flag == -1:
-            hp_coord = '-' + hp_coord  # deal with negatives
-
-        return hp_coord
-
-# Convert the coordinates
-    hp_lon = fmt_sex(lon)
-    hp_lat = fmt_sex(lat)
-
-    return hp_lon, hp_lat
+    # Convert HP to decimal degrees first
+    dec_lon = hp2dec(float(lon))
+    dec_lat = hp2dec(float(lat))
+    
+    # Then convert decimal degrees to sexagesimal
+    sex_lon, sex_lat = dec2sex(dec_lon, dec_lat)
+    
+    return sex_lon, sex_lat
 
 
 def dd2dms_v(dd):
